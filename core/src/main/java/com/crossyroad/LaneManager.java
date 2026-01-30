@@ -96,25 +96,38 @@ public class LaneManager {
   private Lane generateLane(int gridY) {
     LaneType type = pickLaneType(gridY);
 
-    float difficulty = MathUtils.clamp(gridY * 0.02f, 0f, 2.5f);
-    float speedBase = 1.5f + difficulty;
-    float speed = (rng.nextBoolean() ? 1f : -1f) * (speedBase + rng.nextFloat());
+    // Difficulte progressive plus equilibree
+    float difficulty = MathUtils.clamp(gridY * 0.015f, 0f, 2f);
+    float speedBase = 1.2f + difficulty;
+    float speed = (rng.nextBoolean() ? 1f : -1f) * (speedBase + rng.nextFloat() * 0.8f);
+    
+    // Variant pour la variete visuelle
+    int variant = rng.nextInt(100);
 
-    Lane lane = new Lane(gridY, type, speed);
+    Lane lane = new Lane(gridY, type, speed, variant);
 
     if (type == LaneType.ROAD) {
-      int count = 2 + rng.nextInt(3);
+      // Espacement ameliore pour eviter les situations impossibles
+      int count = 2 + rng.nextInt(2); // 2-3 vehicules max
+      float spacing = 10f / count;
+      float startX = rngRange(-5f, -2f);
+      
       for (int i = 0; i < count; i++) {
-        float width = 1.2f + rng.nextFloat() * 1.2f;
-        float x = rngRange(-5f, 5f);
-        lane.addObstacle(new Vehicle(x, gridY, width, 0.7f, speed));
+        float width = 1.0f + rng.nextFloat() * 0.8f; // Vehicules legèrement plus petits
+        float x = startX + i * spacing + rngRange(-0.5f, 0.5f);
+        lane.addObstacle(new Vehicle(x, gridY, width, 0.65f, speed));
       }
     } else if (type == LaneType.RIVER) {
-      int count = 2 + rng.nextInt(2);
+      // Plus de troncs et mieux espaces pour faciliter la traversee
+      int count = 3 + rng.nextInt(2); // 3-4 troncs
+      float spacing = 8f / count;
+      float startX = rngRange(-4f, -2f);
+      
       for (int i = 0; i < count; i++) {
-        float width = 1.6f + rng.nextFloat() * 1.4f;
-        float x = rngRange(-5f, 5f);
-        lane.addObstacle(new Log(x, gridY, width, 0.6f, speed * 0.8f));
+        float width = 1.8f + rng.nextFloat() * 1.2f; // Troncs plus larges
+        float x = startX + i * spacing + rngRange(-0.3f, 0.3f);
+        // Vitesse des troncs plus lente pour plus de controle
+        lane.addObstacle(new Log(x, gridY, width, 0.65f, speed * 0.6f));
       }
     }
 
