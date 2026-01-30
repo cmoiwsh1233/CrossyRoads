@@ -1,0 +1,17 @@
+apply plugin: 'java-library'
+
+ext {
+  gdxVersion = '1.12.0'
+}
+
+java {
+  sourceCompatibility = JavaVersion.VERSION_17
+  targetCompatibility = JavaVersion.VERSION_17
+}
+
+dependencies {
+  api "com.badlogicgames.gdx:gdx:$gdxVersion"
+  api "com.badlogicgames.gdx:gdx-box2d:$gdxVersion"
+}
+
+sourceSets.main.java.srcDirs = ["src/main/java"]

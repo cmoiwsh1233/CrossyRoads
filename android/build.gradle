@@ -1,0 +1,40 @@
+apply plugin: 'com.android.application'
+
+ext {
+  gdxVersion = '1.12.0'
+}
+
+android {
+  namespace 'com.crossyroad'
+  compileSdkVersion 34
+
+  defaultConfig {
+    applicationId 'com.crossyroad'
+    minSdkVersion 21
+    targetSdkVersion 34
+    versionCode 1
+    versionName '1.0'
+  }
+
+  buildTypes {
+    release {
+      minifyEnabled false
+    }
+  }
+
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+}
+
+dependencies {
+  implementation project(':core')
+  implementation "com.badlogicgames.gdx:gdx-backend-android:$gdxVersion"
+  implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-armeabi-v7a"
+  implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-arm64-v8a"
+  implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-x86"
+  implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-x86_64"
+}
+
+sourceSets.main.java.srcDirs = ["src/main/java"]
